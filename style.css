@@ -1,0 +1,379 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f4f4;
+}
+main {
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+main h1 {
+    margin-bottom: 70px;
+}
+
+
+/* menu nav*/
+nav {
+    background-color: #4982ec;
+    padding: 15px 0;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+nav li {
+    display: inline;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    padding: 8px 15px;
+    transition: all 0.3s ease;
+}
+
+/* efecto hover */
+nav a:hover {
+    background-color: #00bcd4;
+    border-radius: 5px;
+    transform: scale(1.1);
+}
+
+/* contorno noria*/
+.wheel {
+    border: 2px solid rgb(29, 0, 160);
+    border-radius: 50%;
+    margin-left: 50px;
+    margin-top: 70px;
+
+    position:absolute;
+    height: 55vw;
+    width: 55vw;
+
+    max-height: 500px;
+    max-width: 500px;
+    
+    animation-name: wheel;
+    animation-duration: 10s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+
+}
+/*circulo interior noria */
+.wheel::after {
+    content: "";
+    position: absolute;
+    width: 8%;
+    height: 8%;
+    background: rgb(0, 47, 255);
+    border-radius: 50%;
+    top: 46%;
+    left: 46%;
+}
+/*radios noria*/
+.line {
+    background-color: rgb(20, 0, 109);
+    width: 50%;
+    height: 2px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform-origin: 0% 0%;
+}
+.line:nth-of-type(2) {
+    transform: rotate(60deg);
+}
+.line:nth-of-type(3) {
+    transform: rotate(120deg);
+}
+
+.line:nth-of-type(4) {
+    transform: rotate(180deg);
+}
+
+.line:nth-of-type(5) {
+    transform: rotate(240deg);
+}
+
+.line:nth-of-type(6) {
+    transform: rotate(300deg);
+}
+/*colores y tamaños cabinas */
+.cabin {
+  background-color: rgb(29, 81, 160);
+  width: 20%;
+  height: 20%;
+  position: absolute;
+  border: 2px solid;
+
+  transform-origin: 50% 0%;
+
+  animation: cabins 10s ease-in-out infinite;
+}
+.cabin:nth-of-type(1) {
+    right: -8.5%;
+    top: 50%;
+}    
+.cabin:nth-of-type(2) {
+    right: 17%;
+    top: 93.5%;
+}
+
+.cabin:nth-of-type(3) {
+    right: 67%;
+    top: 93.5%;
+}
+
+.cabin:nth-of-type(4) {
+    left: -8.5%;
+    top: 50%;
+}
+
+.cabin:nth-of-type(5) {
+    left: 17%;
+    top: 7%;
+}
+
+.cabin:nth-of-type(6) {
+    right: 17%;
+    top: 7%;
+
+}
+
+@keyframes wheel {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes cabins {
+    0% {
+        transform: rotate(0deg);    
+    }
+    25% {
+        background-color: #a1c4fd;
+    }
+    50% {
+        background-color: #fbc2eb;
+    }
+    75% {
+        background-color: #a1c4fd;
+    }
+    100% {
+        transform: rotate(-360deg);
+    }
+}
+
+/* cuadrado 1 estilos */
+.cuadrado1 {
+    width: 200px;
+    height: 200px;
+    background-color: red;
+    margin: 50px auto;
+    transition: all 2s;
+}
+
+.cuadrado1:hover {
+    transform: rotate(45deg);
+    background-color: blue;
+}
+
+/* cuadrado 2 estilos */
+.cuadrado2 {
+    width: 200px;
+    height: 200px;
+    background-color: red;
+    margin: 50px auto;
+    transition: transform 3s;
+}
+
+.cuadrado2:hover {
+    transform:scale(3, 1);
+}
+
+/*input animado  */
+.input {
+    background-color: #eaeaea; 
+}
+
+input[type="text"] {
+    padding: 12px 15px;
+    width: 250px;
+    border: 2px solid #ccc;
+    border-radius: 0; 
+    background-color: white;
+    outline: none;
+    transition: all 1s;
+}
+
+input[type="text"]:focus {
+    border-radius: 15px;
+    background-color: #d6ecff;
+    box-shadow: 0 0 15px rgba(0, 123, 255, 0.4);
+}
+
+/* torre pisa pelota */
+
+.escena {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    margin: 40px auto;
+    max-width: 900px;
+
+}
+
+.torre {
+    width: 100%;
+    height: auto;
+    display: block;
+    
+}
+
+.pelota {
+    position: absolute;
+    width: 6%;
+    top: 6%;
+    left: 47%;
+}
+
+/* animacion */
+@keyframes caer {
+    0% {
+        top: 6%;
+    }
+
+    100% {
+        top: 85%;
+    }
+}
+
+/* activacion con hover */
+.escena:hover .pelota {
+    animation-name: caer;
+    animation-duration: 9.4s;
+    animation-timing-function: ease-in;
+    animation-fill-mode: forwards;
+}
+
+/*  canasta baloncesto */ 
+
+.escena-canasta {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    margin: auto;
+
+    background-image: url("canasta.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    aspect-ratio: 4 / 7;
+}
+
+/* pelota */
+.pelota-canasta {
+    position: absolute;
+    width: 40%;
+
+    left: 46%;
+    top: 5%;
+
+    animation: rebote 2s ease-in-out infinite;
+}
+@keyframes rebote {
+
+    0% {
+        top: 5%;
+    }
+    20% {
+        top: 25%;
+    }
+    30% {
+        top: 55%;
+    }
+
+    40% {
+        top: 75%;
+    }
+
+    50% {
+        top: 85%;
+    }
+
+    60% {
+        top: 70%;
+    }
+
+    75% {
+        top: 40%;
+    }
+        30% {
+        top: 55%;
+    }
+    
+    100% {
+        top: 5%;
+    }
+}
+
+/* coche - carretera */
+
+.escena-coche {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    margin: 40px auto;
+
+    background-image: url("carretera.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+
+.coche {
+    position: absolute;
+    width: 10%;
+    bottom: 12%;
+    left: 0;
+}
+
+
+@keyframes conducir {
+    0% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(20%);
+    }
+    100% {
+        transform: translateX(900%);
+    }
+}
+
+/*activar arrancar y acelerar con cursor */
+.escena-coche:hover .coche {
+    animation-name: conducir;
+    animation-duration: 5s;
+    animation-timing-function: ease-in;
+    animation-fill-mode: forwards;
+}
